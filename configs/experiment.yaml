@@ -1,0 +1,79 @@
+# Experiment Configuration
+# HLF-IoT Energy Optimization Study
+
+experiment:
+  name: "HLF-IoT Energy Optimization"
+  version: "1.0"
+  
+# Configuration parameter ranges
+parameters:
+  MaxMessageCount:
+    min: 10
+    max: 300
+    type: int
+    
+  BatchTimeout:
+    min: 0.5
+    max: 5.0
+    type: float
+    unit: seconds
+    
+  Workers:
+    min: 1
+    max: 150
+    type: int
+    
+  SensorCount:
+    min: 3
+    max: 500
+    type: int
+    
+  EmissionRate:
+    min: 0.1
+    max: 10.0
+    type: float
+    unit: Hz
+
+# Experimental design
+design:
+  n_lhs_samples: 90
+  n_anchor_configs: 10
+  n_validation_configs: 15
+  trials_per_config: 5
+
+# Regime classification thresholds
+regime:
+  success_rate_threshold: 95.0
+  p99_latency_threshold: 800
+
+# Energy parameters
+energy:
+  emission_factor: 0.47
+  emission_factor_unit: kg_CO2_per_kWh
+  emission_factor_source: "EPA eGRID 2023, RMPA subregion"
+  baseline_power_estimate: 35
+
+# Model training
+model:
+  features:
+    - MaxMessageCount
+    - BatchTimeout
+    - Workers
+    - SensorCount
+    - EmissionRate
+    
+  targets:
+    - TPS_Committed
+    - Latency_Avg_s
+    - J_tx_Incremental
+    
+  train_regime: Operational
+  test_size: 0.2
+  cv_folds: 5
+
+# File paths
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  results: data/results
+  models: data/results/models
